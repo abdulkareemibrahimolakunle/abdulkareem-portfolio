@@ -1,18 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abdulkareem Ibrahim | Portfolio</title>
+    <meta name="description" content="The personal portfolio of Abdulkareem Ibrahim, a student and aspiring digital creator sharing creative projects, digital interests and learning milestones.">
+    <meta name="theme-color" content="#0b0b0c">
+    <title>Abdulkareem Ibrahim | Student & Digital Creator</title>
 
     <style>
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
             --gold: #d6b45b;
             --gold-light: #f0d58a;
             --background: #0b0b0c;
+            --surface: #151515;
             --muted: #bdbdbd;
             --border: rgba(214, 180, 91, 0.2);
         }
@@ -21,17 +22,18 @@
             background: radial-gradient(ellipse at 50% 0%, rgba(214,180,91,.09), transparent 42%), var(--background);
             color: #fff; font-family: Arial, sans-serif; line-height: 1.7;
         }
+        a { color: inherit; }
         header {
-            position: sticky; top: 0; z-index: 10; padding: 18px 8%;
+            position: sticky; top: 0; z-index: 10; padding: 16px 8%;
             display: flex; justify-content: space-between; align-items: center; gap: 24px;
-            background: rgba(11,11,12,.92); backdrop-filter: blur(14px);
+            background: rgba(11,11,12,.94); backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
         }
         .logo { color: var(--gold); font-size: 27px; font-weight: 800; letter-spacing: 1px; flex-shrink: 0; }
-        nav { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+        nav { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
         nav a {
-            color: #eee; text-decoration: none; padding: 8px 13px; border-radius: 22px;
-            font-size: 14px; transition: color .25s ease, background .25s ease;
+            color: #eee; text-decoration: none; padding: 8px 12px; border-radius: 22px;
+            font-size: 13px; transition: color .25s ease, background .25s ease;
         }
         nav a:hover, nav a:focus-visible { color: var(--gold-light); background: rgba(214,180,91,.12); outline: none; }
         .hero {
@@ -44,147 +46,239 @@
             box-shadow: 0 0 0 35px rgba(214,180,91,.025), 0 0 0 75px rgba(214,180,91,.018);
             pointer-events: none;
         }
-        .hero small { color: var(--gold); letter-spacing: 4px; font-size: 12px; font-weight: bold; }
+        .eyebrow { color: var(--gold); letter-spacing: 3px; font-size: 11px; font-weight: bold; text-transform: uppercase; }
         .hero h1 { font-size: clamp(42px,7vw,76px); line-height: 1.12; letter-spacing: -2px; margin: 22px 0; max-width: 850px; }
         .hero h2 { color: var(--gold-light); font-size: clamp(18px,2.5vw,25px); margin-bottom: 18px; }
-        .hero p { color: var(--muted); max-width: 620px; font-size: 16px; }
+        .hero p { color: var(--muted); max-width: 660px; font-size: 16px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; align-items: center; }
         .btn {
             display: inline-block; background: linear-gradient(135deg,var(--gold-light),var(--gold));
-            color: #101010; padding: 14px 27px; margin-top: 30px; border: 1px solid var(--gold-light);
-            border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 13px;
+            color: #101010; padding: 13px 24px; margin-top: 28px; border: 1px solid var(--gold-light);
+            border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 12px;
             letter-spacing: .7px; width: fit-content; transition: transform .25s ease, box-shadow .25s ease;
         }
+        .btn.secondary { background: transparent; color: var(--gold-light); border-color: var(--border); }
         .btn:hover, .btn:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(214,180,91,.2); outline: none; }
-        section { padding: 85px 10%; border-top: 1px solid rgba(255,255,255,.055); }
-        section h2 { color: var(--gold); font-size: clamp(27px,4vw,34px); margin-bottom: 20px; letter-spacing: -.5px; }
-        section p { color: #ccc; max-width: 750px; font-size: 16px; }
-        .skills { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 18px; margin-top: 30px; }
-        .skill {
+        section { padding: 82px 10%; border-top: 1px solid rgba(255,255,255,.055); }
+        section h2 { color: var(--gold); font-size: clamp(27px,4vw,34px); margin-bottom: 16px; letter-spacing: -.5px; }
+        .section-intro { color: #ccc; max-width: 760px; font-size: 15px; }
+        .about-grid, .project-grid, .skills, .milestones { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 18px; margin-top: 30px; }
+        .info-card, .skill, .project, .milestone {
             background: linear-gradient(145deg,#1c1c1c,#131313); border: 1px solid rgba(214,180,91,.17);
-            padding: 27px; border-radius: 10px; min-height: 145px;
-            transition: transform .25s ease, border-color .25s ease, background .25s ease;
+            padding: 25px; border-radius: 10px; transition: transform .25s ease, border-color .25s ease;
         }
-        .skill:hover { transform: translateY(-5px); border-color: rgba(214,180,91,.55); background: linear-gradient(145deg,#222019,#151515); }
-        .skill h3 { color: var(--gold-light); margin-bottom: 9px; font-size: 19px; }
-        .skill p { font-size: 14px; }
+        .info-card:hover, .skill:hover, .project:hover, .milestone:hover { transform: translateY(-5px); border-color: rgba(214,180,91,.55); }
+        .info-card h3, .skill h3, .project h3, .milestone h3 { color: var(--gold-light); margin-bottom: 9px; font-size: 18px; }
+        .info-card p, .skill p, .project p, .milestone p { color: #c7c7c7; font-size: 14px; }
+        .tag {
+            display: inline-block; margin-bottom: 13px; padding: 4px 9px; border-radius: 20px;
+            color: var(--gold-light); background: rgba(214,180,91,.1); border: 1px solid var(--border);
+            font-size: 10px; letter-spacing: .6px; text-transform: uppercase;
+        }
+        .project-link { display: inline-block; margin-top: 16px; color: var(--gold-light); font-size: 13px; text-decoration: none; }
+        .project-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+        .status { color: var(--gold-light); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-top: 12px; }
         .contact a { color: var(--gold-light); text-decoration-color: rgba(214,180,91,.5); text-underline-offset: 4px; overflow-wrap: anywhere; }
         .contact a:hover { color: #fff; }
         .contact p + p { margin-top: 18px; }
         footer { text-align: center; padding: 28px 18px; border-top: 1px solid var(--border); color: #999; font-size: 13px; background: #090909; }
         @media (max-width: 700px) {
-            header { padding: 15px 5%; flex-direction: column; gap: 10px; }
-            nav { justify-content: center; gap: 3px; }
-            nav a { padding: 7px 9px; font-size: 12px; }
-            .hero { min-height: 72vh; padding: 80px 7%; }
+            header { padding: 14px 5%; flex-direction: column; gap: 9px; }
+            nav { justify-content: center; gap: 2px; }
+            nav a { padding: 7px 8px; font-size: 12px; }
+            .hero { min-height: 72vh; padding: 78px 7%; }
             .hero::before { width: 190px; height: 190px; right: -65px; top: 12%; }
             .hero h1 { letter-spacing: -1px; }
-            .hero small { letter-spacing: 2.5px; }
-            section { padding: 65px 7%; }
-            .skills { grid-template-columns: 1fr; }
+            .eyebrow { letter-spacing: 2px; }
+            section { padding: 62px 7%; }
+            .about-grid, .project-grid, .skills, .milestones { grid-template-columns: 1fr; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after { transition-duration: .01ms !important; }
         }
-
     </style>
 </head>
 
 <body>
-
     <header>
         <div class="logo">AI.</div>
-
-        <nav>
+        <nav aria-label="Main navigation">
             <a href="#home">Home</a>
             <a href="#about">About</a>
+            <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
-            <a href="#goals">Goals</a>
+            <a href="#journey">My Journey</a>
             <a href="#contact">Contact</a>
         </nav>
     </header>
 
-    <div class="hero" id="home">
-        <small>WELCOME TO MY PORTFOLIO</small>
-
-        <h1>Hello, I'm<br>Abdulkareem Ibrahim.</h1>
-
-        <h2>A Student. A Learner. A Future Achiever.</h2>
-
-        <p>
-            I believe in continuous learning, personal development
-            and making progress every day. Welcome to my personal
-            space where I share my journey, interests and ambitions.
-        </p>
-
-        <a href="#about" class="btn">EXPLORE MY JOURNEY</a>
-    </div>
-
-    <section id="about">
-        <h2>About Me</h2>
-
-        <p>
-            My name is Abdulkareem Ibrahim. I am a student who is
-            passionate about learning, self-improvement and discovering
-            new opportunities. This website is a place to introduce
-            myself, share my interests and document my growth.
-        </p>
-    </section>
-
-    <section id="skills">
-        <h2>My Skills & Interests</h2>
-
-        <p>Here are some areas I am interested in developing.</p>
-
-        <div class="skills">
-            <div class="skill">
-                <h3>Learning</h3>
-                <p>Building knowledge and discovering new ideas.</p>
-            </div>
-
-            <div class="skill">
-                <h3>Creativity</h3>
-                <p>Exploring ideas and expressing myself.</p>
-            </div>
-
-            <div class="skill">
-                <h3>Technology</h3>
-                <p>Discovering digital tools and technology.</p>
-            </div>
-
-            <div class="skill">
-                <h3>Personal Growth</h3>
-                <p>Improving myself and developing new abilities.</p>
+    <main>
+        <div class="hero" id="home">
+            <span class="eyebrow">Student • Creative Explorer • Aspiring Digital Creator</span>
+            <h1>Hello, I'm<br>Abdulkareem Ibrahim.</h1>
+            <h2>A Student. A Learner. A Creative Digital Explorer.</h2>
+            <p>
+                I am a student with a growing interest in creativity, technology and digital design.
+                I use personal projects to explore new ideas, practise useful skills and document
+                my progress as I continue learning and developing.
+            </p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn">EXPLORE MY PROJECTS</a>
+                <a href="#about" class="btn secondary">ABOUT MY JOURNEY</a>
             </div>
         </div>
-    </section>
 
-    <section id="goals">
-        <h2>My Goals</h2>
+        <section id="about">
+            <span class="eyebrow">A little about me</span>
+            <h2>About Me</h2>
+            <p class="section-intro">
+                My name is Abdulkareem Ibrahim. I am a secondary-school student who believes
+                that learning goes beyond the classroom. I am interested in discovering how
+                technology and creativity can be used to communicate ideas and create useful
+                digital experiences. This portfolio is where I share my projects, interests,
+                learning milestones and ambitions as I grow.
+            </p>
+            <div class="about-grid">
+                <div class="info-card">
+                    <h3>My Education</h3>
+                    <p>Student at Urban Day Grammar School, focused on learning and academic development.</p>
+                </div>
+                <div class="info-card">
+                    <h3>My Creative Interests</h3>
+                    <p>Exploring website design, visual content, digital platforms and creative problem-solving.</p>
+                </div>
+                <div class="info-card">
+                    <h3>My Approach</h3>
+                    <p>Learn step by step, practise what I discover, and improve through every project.</p>
+                </div>
+            </div>
+        </section>
 
-        <p>
-            My goal is to keep learning, develop valuable skills,
-            challenge myself and create opportunities for a
-            successful future.
-        </p>
-    </section>
+        <section id="projects">
+            <span class="eyebrow">Selected work & practice</span>
+            <h2>My Projects</h2>
+            <p class="section-intro">
+                A growing collection of personal projects and creative experiments.
+                These projects reflect what I am learning and building as a student.
+            </p>
+            <div class="project-grid">
+                <article class="project">
+                    <span class="tag">Web design • Personal project</span>
+                    <h3>My Personal Portfolio Website</h3>
+                    <p>
+                        Designed and published a personal website to introduce myself,
+                        share my learning journey and create a home for my digital work.
+                        Built while exploring HTML, CSS and GitHub Pages.
+                    </p>
+                    <p class="status">Published project</p>
+                    <a class="project-link" href="https://abdulkareemibrahimolakunle.github.io/abdulkareem-portfolio/" target="_blank" rel="noopener noreferrer">View live website ↗</a>
+                    <br>
+                    <a class="project-link" href="https://github.com/abdulkareemibrahimolakunle/abdulkareem-portfolio" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
+                </article>
 
-    <section id="contact" class="contact">
-        <h2>Contact Me</h2>
+                <article class="project">
+                    <span class="tag">Visual content • Creative practice</span>
+                    <h3>Pinterest Creative Showcase</h3>
+                    <p>
+                        Creating and sharing visual content while learning about presentation,
+                        design choices, titles and descriptions for digital platforms.
+                    </p>
+                    <p class="status">Creative work in progress</p>
+                </article>
 
-        <p>
-            Thank you for visiting my portfolio.
-            I look forward to connecting with you.
-        </p>
+                <article class="project">
+                    <span class="tag">Ongoing • Skill development</span>
+                    <h3>Digital Design Experiments</h3>
+                    <p>
+                        Exploring layouts, visual ideas and digital tools. This space will grow
+                        as I complete more original designs and practical creative projects.
+                    </p>
+                    <p class="status">More work coming soon</p>
+                </article>
+            </div>
+        </section>
 
-        <p>Email: <a href="mailto:abdulkareemibrahimolakunle@gmail.com">
-            abdulkareemibrahimolakunle@gmail.com</a>
-        </p>
-    </section>
+        <section id="skills">
+            <span class="eyebrow">What I'm exploring</span>
+            <h2>Skills & Interests</h2>
+            <p class="section-intro">
+                I am still learning and developing these areas. I value honest progress
+                and practical experience over claiming skills I have not yet mastered.
+            </p>
+            <div class="skills">
+                <div class="skill">
+                    <h3>HTML & Website Building</h3>
+                    <p>Learning how webpages are structured and how to build and publish a website.</p>
+                </div>
+                <div class="skill">
+                    <h3>Visual Creativity</h3>
+                    <p>Practising how to communicate ideas through images, layouts and visual content.</p>
+                </div>
+                <div class="skill">
+                    <h3>Digital Tools</h3>
+                    <p>Discovering useful online platforms and tools for creating and sharing work.</p>
+                </div>
+                <div class="skill">
+                    <h3>Communication & Learning</h3>
+                    <p>Building knowledge, expressing ideas and learning through consistent practice.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="journey">
+            <span class="eyebrow">Progress, not perfection</span>
+            <h2>My Learning Journey & Milestones</h2>
+            <p class="section-intro">
+                Every milestone represents a step in my academic, creative and personal development.
+            </p>
+            <div class="milestones">
+                <div class="milestone">
+                    <h3>Academic Journey</h3>
+                    <p>Continuing my secondary-school education and working towards academic improvement.</p>
+                </div>
+                <div class="milestone">
+                    <h3>First Personal Website</h3>
+                    <p>Created and published my own portfolio website using HTML, CSS and GitHub Pages.</p>
+                </div>
+                <div class="milestone">
+                    <h3>Technology & Digital Skills</h3>
+                    <p>Developing practical knowledge of website building, digital tools and creative platforms.</p>
+                </div>
+                <div class="milestone">
+                    <h3>Continuous Learning</h3>
+                    <p>Exploring new ideas and building my knowledge through practice and curiosity.</p>
+                </div>
+                <div class="milestone">
+                    <h3>Personal Development</h3>
+                    <p>Setting meaningful goals, learning from experience and taking steady steps forward.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="goals">
+            <span class="eyebrow">Looking ahead</span>
+            <h2>My Goals</h2>
+            <p class="section-intro">
+                My goal is to keep growing as a student and digital creator: strengthen my
+                education, improve my creative and technical abilities, complete more original
+                projects and use what I learn to create positive opportunities for the future.
+            </p>
+        </section>
+
+        <section id="contact" class="contact">
+            <span class="eyebrow">Let's connect</span>
+            <h2>Contact Me</h2>
+            <p class="section-intro">
+                Thank you for visiting my portfolio and taking an interest in my journey.
+                You can reach me by email.
+            </p>
+            <p>Email: <a href="mailto:abdulkareemibrahimolakunle@gmail.com">abdulkareemibrahimolakunle@gmail.com</a></p>
+        </section>
+    </main>
 
     <footer>
         © 2026 Abdulkareem Ibrahim. All Rights Reserved.
     </footer>
-
 </body>
 </html>
