@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="The personal portfolio of Abdulkareem Ibrahim, a student and aspiring digital creator sharing creative projects, digital interests and learning milestones.">
     <meta name="theme-color" content="#0b0b0c">
+    <link rel="canonical" href="https://abdulkareemibrahimolakunle.github.io/abdulkareem-portfolio/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0b0c'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='bold' text-anchor='middle' fill='%23d6b45b'%3EAI%3C/text%3E%3C/svg%3E">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Abdulkareem Ibrahim | Student &amp; Digital Creator">
+    <meta property="og:description" content="Personal portfolio of Abdulkareem Ibrahim, featuring a personal Webflow website, learning milestones and creative practice.">
+    <meta property="og:url" content="https://abdulkareemibrahimolakunle.github.io/abdulkareem-portfolio/">
     <title>Abdulkareem Ibrahim | Student & Digital Creator</title>
 
     <style>
@@ -93,6 +99,48 @@
             section { padding: 62px 7%; }
             .about-grid, .project-grid, .skills, .milestones { grid-template-columns: 1fr; }
         }
+
+        /* ---- Added in update ---- */
+        body { overflow-x: hidden; }
+        .skip-link { position: absolute; left: -9999px; top: 8px; background: var(--gold); color: #101010; padding: 8px 14px; border-radius: 5px; font-weight: bold; z-index: 20; }
+        .skip-link:focus { left: 8px; }
+        .btn { margin-top: 0; text-align: center; }
+        .hero-actions { margin-top: 30px; }
+        .btn.secondary:hover, .btn.secondary:focus-visible { border-color: var(--gold); }
+        .featured { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: center; margin-top: 30px;
+            background: linear-gradient(145deg,#1e1b12,#121212); border: 1px solid rgba(214,180,91,.45);
+            border-radius: 14px; padding: 38px; box-shadow: 0 18px 50px rgba(0,0,0,.35), 0 0 0 1px rgba(214,180,91,.06) inset; }
+        .featured h3 { color: var(--gold-light); font-size: clamp(22px,3vw,28px); margin-bottom: 12px; }
+        .featured p { color: #d0d0d0; font-size: 15px; }
+        .featured p + p { margin-top: 12px; }
+        .featured .hero-actions { margin-top: 24px; }
+        .featured-badge { display: inline-block; margin-bottom: 14px; padding: 5px 12px; border-radius: 20px; background: linear-gradient(135deg,var(--gold-light),var(--gold)); color: #101010; font-size: 10px; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase; }
+        .featured-panel { border: 1px dashed rgba(214,180,91,.4); border-radius: 12px; padding: 26px; background: rgba(214,180,91,.04); }
+        .featured-panel h4 { color: var(--gold); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+        .featured-panel ul { list-style: none; }
+        .featured-panel li { color: #cfcfcf; font-size: 14px; padding: 9px 0 9px 22px; position: relative; border-bottom: 1px solid rgba(255,255,255,.06); }
+        .featured-panel li:last-child { border-bottom: 0; }
+        .featured-panel li::before { content: "\2726"; color: var(--gold); position: absolute; left: 0; font-size: 12px; top: 11px; }
+        .contact-links { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 26px; }
+        .contact-links .btn { color: #101010; text-decoration: none; }
+        .contact-links .btn.secondary { color: var(--gold-light); }
+        .footer-links { margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
+        .footer-links a { color: var(--gold-light); text-decoration: none; }
+        .footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+        a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+        @media (max-width: 900px) {
+            .featured { grid-template-columns: 1fr; padding: 28px; }
+        }
+        @media (max-width: 700px) {
+            .hero-actions, .contact-links { flex-direction: column; align-items: stretch; width: 100%; }
+            .hero-actions .btn, .contact-links .btn { width: 100%; }
+            .featured { padding: 22px; gap: 22px; }
+            .hero p { font-size: 15px; }
+        }
+        @media (max-width: 380px) {
+            .logo { font-size: 23px; }
+            nav a { padding: 6px 6px; font-size: 11.5px; }
+        }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after { transition-duration: .01ms !important; }
@@ -101,11 +149,13 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#about">Skip to content</a>
     <header>
-        <div class="logo">AI.</div>
+        <a class="logo" href="#home" style="text-decoration:none;" aria-label="Abdulkareem Ibrahim, home">AI.</a>
         <nav aria-label="Main navigation">
             <a href="#home">Home</a>
             <a href="#about">About</a>
+            <a href="#featured">Featured</a>
             <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
             <a href="#journey">My Journey</a>
@@ -124,7 +174,8 @@
                 my progress as I continue learning and developing.
             </p>
             <div class="hero-actions">
-                <a href="#projects" class="btn">EXPLORE MY PROJECTS</a>
+                <a href="https://abdulkareem-ibrahim.design.webflow.com/" class="btn" target="_blank" rel="noopener noreferrer">VISIT MY WEBFLOW WEBSITE ↗</a>
+                <a href="#projects" class="btn secondary">EXPLORE MY PROJECTS</a>
                 <a href="#about" class="btn secondary">ABOUT MY JOURNEY</a>
             </div>
         </div>
@@ -151,6 +202,38 @@
                 <div class="info-card">
                     <h3>My Approach</h3>
                     <p>Learn step by step, practise what I discover, and improve through every project.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="featured">
+            <span class="eyebrow">Featured project</span>
+            <h2>My Webflow Website</h2>
+            <div class="featured">
+                <div>
+                    <span class="featured-badge">Featured</span>
+                    <h3>A second personal website, built with Webflow</h3>
+                    <p>
+                        Alongside this HTML and CSS portfolio, I created a personal website in Webflow
+                        to explore visual design, website layouts and digital presentation. It gives me
+                        another space to practise and develop my creative skills.
+                    </p>
+                    <p>
+                        This portfolio is the home for my learning journey; the Webflow website shows
+                        how I am exploring a different way of building for the web.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="https://abdulkareem-ibrahim.design.webflow.com/" class="btn" target="_blank" rel="noopener noreferrer">VISIT MY WEBFLOW WEBSITE ↗</a>
+                    </div>
+                </div>
+                <div class="featured-panel">
+                    <h4>Project at a glance</h4>
+                    <ul>
+                        <li>Type: Personal website</li>
+                        <li>Built with: Webflow</li>
+                        <li>Focus: Visual design and website layout</li>
+                        <li>Status: Personal website, still growing</li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -274,11 +357,20 @@
                 You can reach me by email.
             </p>
             <p>Email: <a href="mailto:abdulkareemibrahimolakunle@gmail.com">abdulkareemibrahimolakunle@gmail.com</a></p>
+            <div class="contact-links">
+                <a class="btn" href="mailto:abdulkareemibrahimolakunle@gmail.com">EMAIL ME</a>
+                <a class="btn secondary" href="https://github.com/abdulkareemibrahimolakunle/abdulkareem-portfolio" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+                <a class="btn secondary" href="https://abdulkareem-ibrahim.design.webflow.com/" target="_blank" rel="noopener noreferrer">WEBFLOW WEBSITE ↗</a>
+            </div>
         </section>
     </main>
 
     <footer>
         © 2026 Abdulkareem Ibrahim. All Rights Reserved.
+        <div class="footer-links">
+            <a href="https://abdulkareem-ibrahim.design.webflow.com/" target="_blank" rel="noopener noreferrer">Webflow website ↗</a>
+            <a href="https://github.com/abdulkareemibrahimolakunle/abdulkareem-portfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
     </footer>
 </body>
 </html>
